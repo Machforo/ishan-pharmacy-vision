@@ -1,3 +1,4 @@
+import { submitLead } from "@/lib/submitLead";
 import { useState } from "react";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
@@ -14,8 +15,9 @@ export default function Consultation() {
     time: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const nameRegex = /^[a-zA-Z\s.'-]+$/;
@@ -28,6 +30,17 @@ export default function Consultation() {
     if (!formData.phone || !phoneRegex.test(formData.phone.trim())) {
       toast.error("Phone number must be 10 digits.");
       return;
+    }
+
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await submitLead({ ...formData, phone: formData.phone.trim(), source: "Consultation Booking" });
+    } catch {
+      toast.error("We could not send your details. Please try again or call us.");
+      return;
+    } finally {
+      setSubmitting(false);
     }
 
     setSubmitted(true);
@@ -185,7 +198,8 @@ export default function Consultation() {
                     </div>
                   </div>
 
-                  <button type="submit" className="w-full py-4 bg-navy text-white font-bold rounded-xl shadow-lg hover:bg-navy/90 transition-all flex items-center justify-center gap-2 group mt-4">
+                  <button type="submit"
+                    disabled={submitting} className="w-full py-4 bg-navy text-white font-bold rounded-xl shadow-lg hover:bg-navy/90 transition-all flex items-center justify-center gap-2 group mt-4">
                     Book Consultation Now
                     <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </button>

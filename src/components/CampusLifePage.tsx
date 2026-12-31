@@ -175,7 +175,7 @@ export default function CampusLifePage({
   return (
     <Layout>
       <DynamicPageSections
-        pageId={sectionKey}
+        pageId={sectionKey.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`)}
         defaultSections={defaultSections}
         defaultOrder={defaultOrder}
       />

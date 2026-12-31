@@ -1,3 +1,4 @@
+import { SafeSection } from "@/components/SafeSection";
 import React, { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { usePageLayout, SectionLayoutItem } from "@/hooks/usePageLayout";
@@ -83,7 +84,7 @@ export default function DynamicPageSections({
     return (
       <div ref={containerRef}>
         {effectiveOrder.map((id) => (
-          <React.Fragment key={id}>{resolveSectionNode(id)}</React.Fragment>
+          <SafeSection key={id}>{resolveSectionNode(id)}</SafeSection>
         ))}
       </div>
     );
@@ -108,7 +109,7 @@ export default function DynamicPageSections({
           renderedIds.add(sec.id);
           renderedIds.add(sec.id.replace(/-/g, "_"));
           renderedIds.add(sec.id.replace(/_/g, "-"));
-          return <React.Fragment key={sec.id}>{node}</React.Fragment>;
+          return <SafeSection key={sec.id}>{node}</SafeSection>;
         }
 
         // Built-in gallery section placed in layout
@@ -142,7 +143,7 @@ export default function DynamicPageSections({
         ) {
           const content = resolveSectionNode(id);
           if (content) {
-            return <React.Fragment key={id}>{content}</React.Fragment>;
+            return <SafeSection key={id}>{content}</SafeSection>;
           }
         }
         return null;

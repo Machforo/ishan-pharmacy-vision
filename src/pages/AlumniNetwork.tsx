@@ -1,3 +1,5 @@
+import { toast } from "sonner";
+import { submitLead } from "@/lib/submitLead";
 import { useState } from "react";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
@@ -23,9 +25,20 @@ export default function AlumniNetworkPage() {
   const [registered, setRegistered] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", batch: "", program: "B.Pharm", company: "", role: "" });
 
-  const handleRegister = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-    setRegistered(true);
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await submitLead({ ...form, source: "Alumni Registration" });
+      setRegistered(true);
+    } catch {
+      toast.error("We could not send your details. Please try again or call us.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -75,7 +88,7 @@ export default function AlumniNetworkPage() {
                         >
                           <div>
                             <div className="w-13 h-13 rounded-2xl bg-navy text-gold font-bold flex items-center justify-center mb-4 text-base shadow-sm">
-                              {a.name
+                              {a.image ? <img src={a.image} alt={a.name} className="w-full h-full object-cover rounded-2xl" /> : (a.name || "")
                                 .split(" ")
                                 .map((n: string) => n[0])
                                 .join("")}
@@ -86,6 +99,7 @@ export default function AlumniNetworkPage() {
                           <div className="mt-4 pt-4 border-t">
                             <p className="text-sm font-semibold text-foreground leading-snug">{a.role}</p>
                             <p className="text-xs text-muted-foreground mt-0.5">{a.company}</p>
+                            {a.quote && <p className="text-sm italic text-foreground/70 mt-3">"{a.quote}"</p>}
                           </div>
                         </div>
                       ))}

@@ -29,7 +29,7 @@ export function usePageLayout(pageId: string) {
   return useQuery<PageLayoutResponse>({
     queryKey: ["pharmacy-page-layout", pageId],
     queryFn: async () => {
-      const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+      const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
       try {
         const response = await fetch(`${apiBase}/pharmacy/page-layout/${pageId}`);
         if (response.ok) {
@@ -39,9 +39,9 @@ export function usePageLayout(pageId: string) {
         console.warn(`Could not load page layout from ${apiBase}:`, err);
       }
       // If primary failed and was not localhost, try local fallback
-      if (apiBase !== "https://ishan-backend-g096.onrender.com/api") {
+      if (apiBase !== "https://api.ishaninstitute.edu.in/api") {
         try {
-          const fb = await fetch(`https://ishan-backend-g096.onrender.com/api/pharmacy/page-layout/${pageId}`);
+          const fb = await fetch(`https://api.ishaninstitute.edu.in/api/pharmacy/page-layout/${pageId}`);
           if (fb.ok) return await fb.json();
         } catch {}
       }

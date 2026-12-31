@@ -72,7 +72,7 @@ export default function ResearchProjectsPage() {
                                   {p.department}
                                 </span>
                                 <span className="px-2.5 py-1 rounded-md bg-gold/20 text-xs font-bold text-gold-dark">
-                                  {p.funding}
+                                  {[p.funding, p.duration].filter(Boolean).join(" · ")}
                                 </span>
                                 <span
                                   className={`px-2.5 py-1 rounded-md text-xs font-bold ${

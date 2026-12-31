@@ -1,3 +1,5 @@
+import { toast } from "sonner";
+import { submitLead } from "@/lib/submitLead";
 import { useState } from "react";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
@@ -10,9 +12,27 @@ export default function GrievanceRedressalPage() {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", category: "Academic", description: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await submitLead({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        category: formData.category,
+        message: formData.description,
+        source: "Grievance",
+      });
+      setSubmitted(true);
+    } catch {
+      toast.error("We could not send your details. Please try again or call us.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

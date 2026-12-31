@@ -1,3 +1,4 @@
+import { submitLead } from "@/lib/submitLead";
 import Layout from "@/components/Layout";
 import ImageWithFallback from "@/components/ImageWithFallback";
 import PageHeader from "@/components/PageHeader";
@@ -24,10 +25,21 @@ export default function CareersPage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [candidate, setCandidate] = useState({ name: "", email: "", phone: "", post: "Assistant Professor", experience: "", cvLink: "" });
 
-  const handleApply = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleApply = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    toast.success("Application details submitted successfully!");
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await submitLead({ ...candidate, source: "Job Application" });
+      setFormSubmitted(true);
+      toast.success("Application details submitted successfully!");
+    } catch {
+      toast.error("We could not send your details. Please try again or call us.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -199,6 +211,7 @@ export default function CareersPage() {
 
                           <button
                             type="submit"
+                            disabled={submitting}
                             className="w-full py-3 bg-navy text-white text-sm font-semibold rounded-xl hover:bg-navy/90 transition-all flex items-center justify-center gap-2 shadow-md"
                           >
                             <Send className="w-4 h-4" /> Submit Application

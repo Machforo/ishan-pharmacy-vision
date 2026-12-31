@@ -14,7 +14,8 @@ export default function PressCoveragePage() {
     publication: p.publication || "Press Release",
     date: p.date,
     headline: p.headline || p.title,
-    url: p.url || "",
+    url: p.image || "",
+    article: p.url || "",
     tag: p.tag || p.type || "Online"
   })) : [
     { publication: "The Times of India", date: "15 March 2026", headline: "Ishan Pharmacy Students Formulate Novel Herbal Drug Delivery Nano-Emulsion, File Patent", tag: "Print" },
@@ -80,7 +81,7 @@ export default function PressCoveragePage() {
                               <span className="w-1 h-1 rounded-full bg-border" />
                               <span className="px-2 py-0.5 rounded-md bg-gold/15 text-xs font-bold text-gold-dark">{item.tag}</span>
                             </div>
-                            <h3 className="text-base sm:text-lg font-semibold text-foreground leading-tight">{item.headline}</h3>
+                            <h3 className="text-base sm:text-lg font-semibold text-foreground leading-tight">{(item as any).article && (item as any).article !== "#" ? <a href={(item as any).article} target="_blank" rel="noopener noreferrer" className="hover:underline">{item.headline}</a> : item.headline}</h3>
                           </div>
                         </div>
                       ))}

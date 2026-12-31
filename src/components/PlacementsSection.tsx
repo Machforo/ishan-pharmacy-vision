@@ -7,7 +7,11 @@ const defaultRecruiters = [];
 export default function PlacementsSection() {
   const ref = useScrollReveal();
   const { data } = usePharmacyData("homepage");
-  const placementsCfg = data?.placements || { title: "Career Outcomes & Placements", description: "Our alumni work in top-tier pharmaceutical companies and healthcare institutions across India." };
+  const placementsCfg = {
+    ...data?.placements,
+    title: data?.placements?.heading || data?.placements?.title || "Career Outcomes & Placements",
+    description: data?.placements?.subheading || data?.placements?.description || "Our alumni work in top-tier pharmaceutical companies and healthcare institutions across India.",
+  };
   const recruiters = data?.recruitingPartners?.length > 0 ? data.recruitingPartners : defaultRecruiters;
 
   return (
@@ -19,6 +23,17 @@ export default function PlacementsSection() {
              {placementsCfg.title}
           </h2>
         </div>
+
+        {(placementsCfg.stats || []).length > 0 && (
+          <div className="reveal delay-200 flex flex-wrap justify-center gap-6 mb-14">
+            {placementsCfg.stats.map((s: any, i: number) => (
+              <div key={i} className="min-w-[160px] text-center p-6 rounded-xl border bg-card">
+                <p className="text-2xl font-bold text-navy">{s.value}</p>
+                <p className="text-xs text-muted-foreground mt-1 font-medium">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Recruiters marquee */}
         <div className="reveal delay-300">

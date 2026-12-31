@@ -49,7 +49,7 @@ export default function VisitingFacultyPage() {
               <div key={f.name || i} className={`reveal delay-${Math.min(i % 4, 3)}00 bg-card rounded-xl border p-6 hover:shadow-[0_4px_20px_hsl(var(--navy)/0.06)] transition-shadow`}>
                 <div className="w-14 h-14 rounded-full bg-navy flex items-center justify-center mb-4">
                   <span className="text-sm font-bold text-primary-foreground">
-                    {f.name.split(" ").map((n: string) => n[0]).join("").slice(0, 2)}
+                    {f.image ? <img src={f.image} alt={f.name} className="w-full h-full object-cover rounded-full" /> : (f.name || "").split(" ").map((n: string) => n[0]).join("").slice(0, 2)}
                   </span>
                 </div>
                 <h3 className="font-semibold text-foreground text-sm">{f.name}</h3>

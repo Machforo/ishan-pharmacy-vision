@@ -58,7 +58,8 @@ export default function PublicationsPage() {
                           </div>
                           <div className="flex-1">
                             <h3 className="font-bold text-foreground text-sm leading-snug mb-1">{p.title}</h3>
-                            <p className="text-xs text-muted-foreground mb-3">{p.authors}</p>
+                            <p className="text-xs text-muted-foreground mb-3">{p.authors}{p.impactFactor ? ` · Impact factor ${p.impactFactor}` : ""}</p>
+                            {p.link && p.link !== "#" && <a href={p.link} target="_blank" rel="noreferrer" className="text-xs font-semibold text-navy underline mb-2 inline-block">Read publication</a>}
                             <div className="flex flex-wrap gap-2 items-center">
                               <span className="px-2.5 py-1 rounded-md bg-muted text-xs font-semibold text-foreground/80">
                                 {p.journal}

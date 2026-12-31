@@ -98,15 +98,15 @@ export default function DownloadsPage() {
                               {d.category || "General"} · {d.fileType || "PDF"} {d.size ? `· ${d.size}` : ""}
                             </p>
                           </div>
-                          <a
-                            href={d.url || "#"}
+                          {d.url && d.url !== "#" && (<a
+                            href={d.url}
                             target="_blank"
                             rel="noreferrer"
                             className="shrink-0 p-2.5 rounded-lg bg-muted hover:bg-navy hover:text-white transition-colors text-muted-foreground"
                             aria-label={`Download ${d.name}`}
                           >
                             <Download className="w-4 h-4" />
-                          </a>
+                          </a>)}
                         </div>
                       ))}
                     </div>

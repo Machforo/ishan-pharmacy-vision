@@ -1,3 +1,4 @@
+import { phoneDigits } from "@/lib/phone";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
 import EnquiryCTA from "@/components/EnquiryCTA";
@@ -149,12 +150,13 @@ export default function AdmissionsPage() {
               <p className="text-xs text-muted-foreground uppercase tracking-widest mb-6">Or get in touch with us</p>
               
               <div className="flex flex-wrap justify-center gap-4">
-                <a href={`tel:+91${contact.phone}`} className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-navy text-primary-foreground rounded-lg hover:bg-navy/90 transition-colors active:scale-[0.97]">
+                <a href={`tel:+${phoneDigits(contact.phone)}`} className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-navy text-primary-foreground rounded-lg hover:bg-navy/90 transition-colors active:scale-[0.97]">
                   <Phone className="w-4 h-4" /> Call: {contact.phone}
                 </a>
-                <a href={`https://wa.me/91${contact.phone}`} target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold border border-navy/20 text-navy rounded-lg hover:bg-navy/5 transition-colors active:scale-[0.97]">
+                <a href={`https://wa.me/${phoneDigits(contact.phone)}`} target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold border border-navy/20 text-navy rounded-lg hover:bg-navy/5 transition-colors active:scale-[0.97]">
                   WhatsApp Us
                 </a>
+                {contact.email && <a href={`mailto:${contact.email}`} className="inline-flex items-center px-6 py-3 text-sm font-semibold border rounded-lg text-navy">{contact.email}</a>}
               </div>
             </div>
           </div>

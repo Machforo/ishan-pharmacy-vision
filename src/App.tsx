@@ -1,34 +1,11 @@
+import { PageGuard } from "@/components/SafeSection";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { lazy, Suspense, useEffect, Component, ReactNode } from "react";
+import { lazy, Suspense, useEffect } from "react";
 
-class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
-  constructor(props: { children: ReactNode }) {
-    super(props);
-    this.state = { hasError: false };
-  }
-  static getDerivedStateFromError() { return { hasError: true }; }
-  componentDidCatch(error: any, errorInfo: any) { console.error("Uncaught error:", error, errorInfo); }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center">
-          <h2 className="text-2xl font-bold mb-4">Something went wrong.</h2>
-          <button 
-            onClick={() => window.location.reload()} 
-            className="px-6 py-2 bg-navy text-white rounded-lg"
-          >
-            Refresh Page
-          </button>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
 
 import Index from "./pages/Index";
 import DynamicPageRenderer from "./components/DynamicPageRenderer";
@@ -155,7 +132,7 @@ const App = () => (
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ScrollToTop />
         <GlobalClickInterceptor />
-        <ErrorBoundary>
+        <PageGuard>
           <Suspense fallback={<PageLoader />}>
             <Routes>
             {/* 301 Redirects Requested */}
@@ -263,7 +240,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
-      </ErrorBoundary>
+      </PageGuard>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

@@ -30,13 +30,13 @@ export default function EventsCalendarPage() {
       return;
     }
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+      const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
       const response = await fetch(`${apiBase}/pharmacy/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: formData.name,
-          email: `${formData.phone}@placeholder.com`,
+          email: "",
           phone: formData.phone,
           course: formData.course,
           source: `Event Application: ${selectedEvent?.title || selectedEvent?.name}`

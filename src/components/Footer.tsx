@@ -1,3 +1,4 @@
+import { phoneDigits } from "@/lib/phone";
 import { Mail, Phone, MapPin, Facebook, Instagram, Youtube, Linkedin, Twitter } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePharmacyData } from "@/hooks/usePharmacyData";
@@ -109,6 +110,16 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            {(data?.campus || []).some((c: any) => c?.label) && (
+              <>
+                <h4 className="font-bold text-sm uppercase tracking-wider mt-8 mb-6 text-gold">Campus</h4>
+                <ul className="space-y-3">
+                  {data.campus.filter((c: any) => c?.label).map((c: any) => (
+                    <li key={c.label}><Link to={c.href || "/"} className="text-sm text-primary-foreground/50 hover:text-white transition-colors">{c.label}</Link></li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
 
           {/* Contact */}
@@ -121,12 +132,13 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 shrink-0 text-gold" />
-                <a href={`tel:+91${contactInfo.phone}`} className="text-sm text-primary-foreground/50 hover:text-white transition-colors">{contactInfo.phone}</a>
+                <a href={`tel:+${phoneDigits(contactInfo.phone)}`} className="text-sm text-primary-foreground/50 hover:text-white transition-colors">{contactInfo.phone}</a>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 shrink-0 text-gold" />
                 <a href={`mailto:${contactInfo.email}`} className="text-sm text-primary-foreground/50 hover:text-white transition-colors">{contactInfo.email}</a>
               </div>
+              {contactInfo.workingHours && <p className="text-sm text-primary-foreground/50 pl-8">{contactInfo.workingHours}</p>}
             </div>
           </div>
 

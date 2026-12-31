@@ -35,7 +35,7 @@ export default function ContactPage() {
 
   const onSubmit = async (formData: z.infer<typeof contactSchema>) => {
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+      const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
       const response = await fetch(`${apiBase}/pharmacy/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -79,7 +79,7 @@ export default function ContactPage() {
                     </p>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                       {[
-                        { icon: Phone, label: "Admissions Helpline", value: "+91 8448797700", href: "tel:8448797700" },
+                        { icon: Phone, label: "Admissions Helpline", value: mainContact.phone || "+91 8448797700", href: `tel:${(mainContact.phone || "+918448797700").replace(/[^+\d]/g, "")}` },
                         { icon: Mail, label: "Admissions Email", value: mainContact.email, href: `mailto:${mainContact.email}` },
                         { icon: Phone, label: "Academic / Principal Office", value: "0120-2323233", href: "tel:01202323233" },
                         { icon: Mail, label: "Registrar Secretariat", value: "registrar@ishan.ac", href: "mailto:registrar@ishan.ac" },

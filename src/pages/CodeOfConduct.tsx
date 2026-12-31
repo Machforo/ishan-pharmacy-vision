@@ -35,8 +35,8 @@ export default function CodeOfConductPage() {
             case "header":
               return (
                 <PageHeader
-                  title="Code of Conduct & Discipline"
-                  subtitle="Professional healthcare ethics, laboratory safety guidelines, and campus decorum"
+                  title={data?.title || "Code of Conduct & Discipline"}
+                  subtitle={data?.subtitle || "Professional healthcare ethics, laboratory safety guidelines, and campus decorum"}
                   breadcrumbs={[{ label: "Governance" }, { label: "Code of Conduct" }]}
                 />
               );

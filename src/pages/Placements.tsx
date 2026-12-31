@@ -149,7 +149,7 @@ export default function PlacementsPage() {
                           <div className="w-9 h-9 rounded-full bg-navy flex items-center justify-center shrink-0">
                             <span className="text-xs font-bold text-white">{step.step || i + 1}</span>
                           </div>
-                          <p className="text-sm text-foreground/85 leading-relaxed pt-1.5">{step.desc}</p>
+                          <p className="text-sm text-foreground/85 leading-relaxed pt-1.5">{step.title ? <strong>{step.title}. </strong> : null}{step.desc}</p>
                         </div>
                       ))}
                     </div>
@@ -183,7 +183,7 @@ export default function PlacementsPage() {
                             <div>
                               <p className="text-sm font-bold text-foreground">{t.name}</p>
                               <p className="text-xs text-muted-foreground">
-                                {t.program} {t.company ? `· ${t.company}` : ""}
+                                {[t.program, t.batch, t.role, t.company].filter(Boolean).join(" · ")}
                               </p>
                               {t.package && <p className="text-xs font-semibold text-gold-dark">{t.package}</p>}
                             </div>

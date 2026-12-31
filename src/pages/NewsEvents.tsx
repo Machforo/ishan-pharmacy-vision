@@ -99,6 +99,7 @@ export default function NewsEventsPage() {
                   </div>
                   <h3 className="font-semibold text-foreground leading-snug mb-2 group-hover:text-navy transition-colors">{item.title}</h3>
                   {item.excerpt && <p className="text-xs leading-relaxed line-clamp-2 text-foreground/70">{item.excerpt}</p>}
+                  {item.link && item.link !== "#" && <a href={item.link} onClick={(e) => e.stopPropagation()} className="mt-2 inline-block text-xs font-semibold text-navy underline">Read more</a>}
                 </div>
               </article>
             ))}

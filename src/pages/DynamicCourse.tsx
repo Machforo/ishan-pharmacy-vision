@@ -51,7 +51,7 @@ export default function DynamicCourse() {
       <div key="header" className="bg-navy py-20 md:py-32 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src={course.image || "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1024&q=80"} 
+            src={course.bannerImage || course.image || "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1024&q=80"} 
             className="w-full h-full object-cover opacity-20 mix-blend-overlay scale-110" 
             alt="Background"
           />

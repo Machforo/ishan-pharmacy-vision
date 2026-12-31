@@ -76,7 +76,7 @@ export default function ThankYouPage() {
                           </Link>
 
                           <Link
-                            to="/facilities/pharmaceutical-chemistry"
+                            to="/pharmaceutical-chemistry"
                             className="group flex items-center justify-between p-3 rounded-xl bg-muted hover:bg-gold/10 transition-colors"
                           >
                             <span className="text-sm font-semibold text-foreground group-hover:text-navy transition-colors flex items-center gap-2">
